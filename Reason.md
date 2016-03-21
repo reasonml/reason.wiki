@@ -1,5 +1,5 @@
-Deliverables and priorities:
-
+Here is a rough roadmap of deliverables, in order of priorities.
+The first milestone is getting numbers 1-5 to a point where we can open source `Reason`. It would be best if we could also open source with numbers 6, 7, 8, but that will be tough.
  
   1. Core syntax that is familiar to newcomers, yet still ML and works with all ppx extensions.
   2. Great editor support using Merlin and new Merlin Reader abstraction (Emacs, Vim, Atom)
