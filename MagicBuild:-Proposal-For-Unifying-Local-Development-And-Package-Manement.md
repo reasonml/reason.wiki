@@ -1,10 +1,11 @@
-"MagicBuild" is a specification for a local development workflow that could be implemented on top of any pacakge manager that allows directory based "sandboxed" installations of your dependencies' source files.
+# MagicBuild
 
-This proposal demonstrates how, if `opam` introduced three new commands, then a fourth command `magic-build` could implement the `MagicBuild` spec on top of `opam`. The `magic-build` command may also work on top of any other package manager that allows similar local source sandboxing (`npm`/`bower` for example).
+"MagicBuild" is a specification for a local development workflow that could be implemented on top of any package manager that allows directory based "sandboxed" installations of your dependencies' source files.
 
-This proposal doesn't dive into the actual namespacing features of the proposed `magic-build` command, but those are fairly intuitive. You may see Jenga's custom namespacing rules or [CommonML](https://github.com/jordwalke/commonml) which implements nearly the same namespaced build conventions.
+This proposal doesn't dive into the actual namespacing features of the proposed `magic-build` command, but those are fairly intuitive. You may see Jenga's custom namespacing rules or [CommonML](https://github.com/jordwalke/commonml) which implements nearly the same namespaced build conventions. Instead, this document focuses more on the sandboxing workflow that MagicBuild will work with/assume.
 
 
+## Sandbox Features
 What are some useful features of sandboxes in general? (Not all of these are mandatory - the more the better)
 
 - A sandbox turns a package into a local development environment for that package. A sandbox locally installs everything that package needs to be built and developed - including any dependency packages/their source code. When you turn a package into a sandbox, that package becomes the "top level package" for the sandbox. When you "build a sandbox", you're just building that top level package.
@@ -14,7 +15,13 @@ What are some useful features of sandboxes in general? (Not all of these are man
 - A sandbox has its own, `_build` root which contains all builds of all its transitive dependencies, and also its own build artifacts. If you delete the `_build`, you delete all build artifacts. Your local copy of dependencies inside your sandbox do not contain their own `_build` artifacts. This is so that sym links will work.
 - All rebuilds of your top level package in your sandbox occur through your sandbox. You would never update some other sandbox or source files in some other place on disk, and as a consequence have your sandbox be rebuilt without you explicitly rebuilding your sandbox from within your sandbox's directory.
 
+
+
+## Example WorkFlow
+This proposal demonstrates how, if `opam` introduced three new commands, then a fourth command `magic-build` could implement the `MagicBuild` spec on top of `opam`. The `magic-build` command may also work on top of any other package manager that allows similar local source sandboxing (`npm`/`bower` for example).
+
 ```
+
 +--------------------------------------------------------------------------------+
 | opam installhere : Installs dependency sources from opam file into directory   |
 | opam link : Links one dependency's source to another place on disk. irectory   |
@@ -160,3 +167,7 @@ rm -r sources
 
 # From OPAM's perspective, it's as if we never existed.
 ```
+
+
+## Package Resolution
+`opam` and `npm` both satisfy package constraints, but `opam` solves package constraints into "one package version per package name per universe". This is a better default than `npm`'s convention. This allows a new command such as `opam installhere` to install all of the transitive dependencies' source code into a flat list inside a sandbox. However, there's one case where we know we want multiple versions of a particular package - build dependencies. For example, your top level package might depend on `Reason-1.0` as a build dependency, but your dependency might depend on `Reason-1.1` as a build dependency. Because each of these versions of Reason generate ASTs for the same compiler version, and neither adds any runtime behavior/libraries - there should be no conflict. One package uses a slightly different syntax preprocessor than the other. But if we aggressively flatten the build dependencies, two packages that use different syntax preprocessors won't be able to coexist. A solution to this problem is not discussed in this document, but it is an important one and we must have a solution to it.
