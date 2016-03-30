@@ -1,9 +1,13 @@
-"MagicBuild" is a specification for a workflow that works with a packager that allows directory based "sandboxed" installations of your package's dependencies.
+"MagicBuild" is a specification for a local development workflow that could be implemented on top of any pacakge manager that allows directory based "sandboxed" installations of your dependencies' source files.
 
- 
+This proposal demonstrates how, if `opam` introduced three new commands, then a fourth command `magic-build` could implement the `MagicBuild` spec on top of `opam`. The `magic-build` command may also work on top of any other package manager that allows commands equivalent to the three proposed new `opam` commands. 
+
+This proposal doesn't dive into the actual namespacing features of the proposed `magic-build` command, but those are fairly intuitive. You may see Jenga's custom namespacing rules or [CommonML](https://github.com/jordwalke/commonml) which implements nearly the same namespaced build conventions.
+
 ```
 +--------------------------------------------------------------------------------+
 | opam installhere : Installs dependency sources from opam file into directory   |
+| opam link : Links one dependency's source to another place on disk. irectory   |
 | opam build-one : Builds one package from source (used by magic-build)          |
 | magic-build : Proposed custom namespacing build on top of local OPAM sandbox.  |
 +--------------------------------------------------------------------------------+
