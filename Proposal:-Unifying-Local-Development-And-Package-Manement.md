@@ -1,9 +1,12 @@
+"MagicBuild" is a specification for a workflow that works with a packager that allows directory based "sandboxed" installations of your package's dependencies.
+
+ 
 ```
-+-----------------------------------------------------------------------+
-| opam install : Installs dependency sources from opam file into sandbox|
-| opam build-one : Builds one package from source (used by magic-build) |
-| magic-build : Custom namespacing build on top of local OPAM sandbox.  |
-+-----------------------------------------------------------------------+
++--------------------------------------------------------------------------------+
+| opam installhere : Installs dependency sources from opam file into directory   |
+| opam build-one : Builds one package from source (used by magic-build)          |
+| magic-build : Proposed custom namespacing build on top of local OPAM sandbox.  |
++--------------------------------------------------------------------------------+
 
 
 git clone https://github.com/jordwalke/MyApp
@@ -32,7 +35,7 @@ cat opam
             available: [ ocaml-version >= "4.00.0" ]
 
 # Install the sources
-opam install
+opam installhere
 ls
 
             MyApp (CWD)
