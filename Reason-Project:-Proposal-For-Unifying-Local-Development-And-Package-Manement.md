@@ -1,8 +1,8 @@
-# MagicBuild
+# `Reason Project`
 
-"MagicBuild" is a specification for a local development workflow that could be implemented on top of any package manager that allows directory based "sandboxed" installations of your dependencies' source files.
+"`Reason Project`" is a specification for a local development workflow that could be implemented on top of any package manager that allows directory based "sandboxed" installations of your dependencies' source files.
 
-This proposal doesn't dive into the actual namespacing features of the proposed `magic-build` command, but those are fairly intuitive. You may see Jenga's custom namespacing rules or [CommonML](https://github.com/jordwalke/commonml) which implements nearly the same namespaced build conventions. Instead, this document focuses more on the sandboxing workflow that MagicBuild will work with/assume.
+This proposal doesn't dive into the actual namespacing features of the proposed `magic-build` command, but those are fairly intuitive. You may see Jenga's custom namespacing rules or [CommonML](https://github.com/jordwalke/commonml) which implements nearly the same namespaced build conventions. Instead, this document focuses more on the sandboxing workflow that `Reason Project` will work with/assume.
 
 
 ## Sandbox Features
@@ -18,7 +18,7 @@ What are some useful features of sandboxes in general? (Not all of these are man
 
 
 ## Example WorkFlow
-This proposal demonstrates how, if `opam` introduced three new commands, then a fourth command `magic-build` could implement the `MagicBuild` spec on top of `opam`. The `magic-build` command may also work on top of any other package manager that allows similar local source sandboxing (`npm`/`bower` for example).
+This proposal demonstrates how, if `opam` introduced three new commands, then a fourth command `magic-build` could implement the `Reason Project` spec on top of `opam`. The `magic-build` command may also work on top of any other package manager that allows similar local source sandboxing (`npm`/`bower` for example).
 
 ```
 
