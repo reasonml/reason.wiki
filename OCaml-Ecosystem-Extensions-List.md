@@ -1,5 +1,3 @@
-# OCaml/Reason Extension List
-
 The OCaml community frequently uses file extension to distinguish between types of source, artifacts, metadata, etc. This README documents them and is intended to be newcomer-friendly. Feel free to contribute!
 
 ## Prior Knowledge
