@@ -51,6 +51,7 @@ Some terms come back often in the following explanations.
 | atd | [Atgen](https://github.com/mjambon/atdgen) files, one of the libraries that helps generate [Yojson](http://mjambon.com/yojson.html) boilerplate code. [Here's](https://github.com/mjambon/atdgen/blob/22cbc176445bfe278727293d0ffb6822f7fef8a1/example/format_v1.atd) an example. |
 | mlpp | [Extlib](https://github.com/ygrek/ocaml-extlib)-specific files for some [custom preprocessing](https://github.com/ygrek/ocaml-extlib/blob/cfb741eae6402918f6b2d716304f2e6418e23829/src/extHashtbl.mlpp). |
 | cmj | [BuckleScript](http://bloomberg.github.io/bucklescript/How-to-adapt-your-build-system.html) intermediate files. |
+| mly | Merhir/ocamlyacc's grammar files. |
 
 ## References
 - http://stackoverflow.com/questions/25422560/what-are-all-these-cma-z-files-and-when-we-need-them
