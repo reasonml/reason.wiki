@@ -26,8 +26,8 @@ _TODO: every item here needs a fuller explanation._
 | cmt | Typed source file output (AST), generated from the compiler's `-bin-annot` (binary annotation) flag. Tools like [Merlin](https://github.com/the-lambda-church/merlin) and [ocp-index] (https://github.com/OCamlPro/ocp-index) use these files for code analysis. |
 | cmti | `cmt`, but for interface files. |
 | cmx | Contains extra info for linking and cross-modules optimizations. |
-| cmxa | like `cma`, but from native compilation. Holds `cmo`/`o` files. Always together with an `.a` file. |
-| cmxas | `cmxa`, but for native dynamic linking using the `Dynlink` module. |
+| cmxa | like `cma`, but from native compilation. Always together with an `.a` file. Holds `cmx`/`o` files. |
+| cmxs | `cmxa`, but for native dynamic linking using the `Dynlink` module. |
 | ml | OCaml source file.|
 | mli | OCaml interface (aka signature) file, that specifies nothing but the types of some (or all) of the corresponding `ml` file's values. Usually, during compilation, if `foo.ml` is provided but `foo.mli` isn't found, the latter will be automatically generated from the former. |
 | o | Compiled native object file of the source file. |
