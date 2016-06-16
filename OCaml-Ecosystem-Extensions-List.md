@@ -31,7 +31,7 @@ _TODO: every item here needs a fuller explanation._
 | ml | OCaml source file.|
 | mli | OCaml interface (aka signature) file, that specifies nothing but the types of some (or all) of the corresponding `ml` file's values. Usually, during compilation, if `foo.ml` is provided but `foo.mli` isn't found, the latter will be automatically generated from the former. |
 | mll | [ocamllex](http://caml.inria.fr/pub/docs/manual-ocaml/lexyacc.html) lexical analyzer definition file. |
-| mly | [ocamlyacc](http://caml.inria.fr/pub/docs/manual-ocaml/lexyacc.html) parser generator definition file file. |
+| mly | [ocamlyacc](http://caml.inria.fr/pub/docs/manual-ocaml/lexyacc.html) parser generator definition file. |
 | o | Compiled native object file of the source file. |
 | out | Somewhat conventional name/extension for the final output, produced by ocamlc/ocamlopt (e.g. `ocamlc -o myExecutable.out`), no special meaning (like C).|
 | s/S | Assembly language output if `-S` compilation flag is specified (TODO). |
