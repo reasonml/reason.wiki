@@ -17,3 +17,10 @@ If you're on OS X, here are two aliases you can put in your .bashrc or .zshrc or
 `alias reml="pbpaste | refmt -use-stdin true -parse re -print ml -is-interface-pp false | pbcopy"`
 ```
 They'll take your code from the clipboard, convert it, and paste it back into your clipboard!
+
+# How do I print arbitrary data structures?
+If you come from e.g. JavaScript, you'd be used to `console.log(anythingHere)`. Within the type system of OCaml, this is harder to achieve. You can't simply do `print_endline anythingHere`; rather, you'd need to, in the worst case, craft your own printing functions. The [standard library](http://caml.inria.fr/pub/docs/manual-ocaml/libref/Pervasives.html#7_Outputfunctionsonstandardoutput) provides a few often used ones.
+
+Alternatively, you can use the [ppx_show](https://github.com/diml/ppx_show) macro to have printing functions generated for you.
+
+Finally, better printing facilities are coming in the form of "modular implicit" (for the curious ones, it's akin to Haskell's type classes).
