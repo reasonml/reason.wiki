@@ -24,3 +24,6 @@ If you come from e.g. JavaScript, you'd be used to `console.log(anythingHere)`. 
 Alternatively, you can use the [ppx_show](https://github.com/diml/ppx_show) macro to have printing functions generated for you.
 
 Finally, better printing facilities are coming in the form of "modular implicit" (for the curious ones, it's akin to Haskell's type classes).
+
+# Does library ___ work with Reason?
+Reason's syntactic transform is a fork of the official OCaml syntax. It therefore has the same amount of "power". Theoretically, any existing OCaml library should work with reason. You can have both OCaml and Reason files in the same project.
