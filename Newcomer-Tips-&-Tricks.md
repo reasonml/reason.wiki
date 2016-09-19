@@ -27,3 +27,6 @@ Finally, better printing facilities are coming in the form of "modular implicit"
 
 # Does library ___ work with Reason?
 Reason's syntactic transform is a fork of the official OCaml syntax. It therefore has the same amount of "power". Theoretically, any existing OCaml library should work with reason. You can have both OCaml and Reason files in the same project.
+
+# Why is there a `+` for adding ints and `+.` for adding floats, etc.?
+To make `+` work polymorphically (on both int and float), without hacks, is quite hard in a type system. This is the same reason why polymorphic printing (outlined above) is also hard. Again, support is coming soon in the form of modular implicit (aka you'll have your `1 + 1` and `1.1 + 1.2`!)
