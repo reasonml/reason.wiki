@@ -1,5 +1,12 @@
 This document describes how we use `package.json` spec to support `npm`, `opam`, and other packages so that they all work together. (Please liberally edit this as you have better ideas):
 
+## *Using* `Reason` via `npm`.
+
+To get started quickly, just follow the `README` for the [https://github.com/reasonml/ExampleProject](ExampleProject). The rest of this document focuses on how to publish packages to `npm`, and dives deeper into some of the utilities used to do so, and are not specific to any particular example project/scaffolding.
+
+
+## Publishing And Maintaining:
+
 To support the ability to update existing `package.json` packages, while simultaneously supporting version range constraints, we use a layer of indirection:
 
 ### Layer One: The `npm` definition of `package-name`.
@@ -20,13 +27,13 @@ You could simply eliminate `package-name-actual`, and only have `package-name` a
 ## How *You* Would Port OPAM packages.
 All of that sounds complex, but OPAM packages will be automatically supported and the two layers of indirection will be automatically set up for you. You don't need to do anything except [submit a small pull request](https://github.com/yunxing/opam-npm#how-to-convert-a-new-pacakge-to-npm-automatically) as described. The first layer will appear under the `npm` scope named `@opam-alpha`, so you'd see things like [@opam-alpha/extlib](https://www.npmjs.com/package/@opam-alpha/extlib) automatically, which has a single dependency `"extlib-actual": "git://github.com/npm-opam/extlib.git#1.7.0"`. When you submit the small pull request, both of those are set up for you and the OPAM package is converted to `package.json` specification.
 
-### Pattern for prebuilt binaries:
+## Pattern for prebuilt binaries:
 (Not everything conforms to this convention, so please fix what you see).
 It's probably best to host precompiled binaries on github, not `npm` for many reasons. You often want to add more targets/architectures and cannot force push updates to Github. Also, we *always* want to keep the ability to compile everything from source, on any host you deploy to. Precompiled binaries should be seen as a performance optimization. Initially, we will likely only even precompile and package up a couple of large dependencies.
 
-To precompile a binary version of a package, you should follow the same convention of hosting the "actual" package `package-name-actual` using a git tag, but append an extra designator to mark it as binary/precompiled `github.com/org/repoName.git#x.y.z-bin`. Typically no package should depend on the precompiled binary, because you may wish to add several different designators for architecture/OS (`github.com/org/repoName.git#x.y.z-linux-x86`). So how then do you actually use these binaries if *nothing* depends on them. The answer is to use the `npm` "shrinkwrap" approach to tell `npm` ("hey look, I know you're going to resolve to `package-name.x.y.z` published to `npm`, but instead I want you to force the resolution to `ssh+git://git@github.com/org/repoName.git#x.y.z-linux-x86`). `npm` allows you to do this by generating a `shrinkwrap.json` file using the `npm shrinkwrap` command and then editing the packages you want to override. We need to test, document, and create some utilities for performing this easily. All new project scaffolding should come with a `shrinkwrap.json` that gets the user up and running quickly. 
+To precompile a binary version of a package, you should follow the same convention of hosting the "actual" package `package-name-actual` using a git tag, but append an extra designator to mark it as binary/precompiled `github.com/org/repoName.git#x.y.z-bin`. Typically no package should depend on the precompiled binary, because you may wish to add several different designators for architecture/OS (`github.com/org/repoName.git#x.y.z-linux-x86`). So how then do you actually use these binaries if *nothing* depends on them. The answer is to use the `npm` "shrinkwrap" approach to tell `npm` ("hey look, I know you're going to resolve to `package-name.x.y.z` published to `npm`, but instead I want you to force the resolution to `git+ssh://git@github.com/org/repoName.git#x.y.z-linux-x86`). `npm` allows you to do this by generating a `shrinkwrap.json` file using the `npm shrinkwrap` command and then editing the packages you want to override. We need to test, document, and create some utilities for performing this easily. All new project scaffolding should come with a `shrinkwrap.json` that gets the user up and running quickly. 
 
-### Notable packages, `npm` scopes, and github orgs.
+## Notable packages, `npm` scopes, and github orgs.
 
 There's a bunch of orgs set up to make this work. Here's a list of the `Reason` ecosystem orgs and how they relate to packaging (if at all):
 
@@ -35,6 +42,7 @@ There's a bunch of orgs set up to make this work. Here's a list of the `Reason` 
 - [`github.com/reasonml`](github.com/reasonml) - Where critical tools are being developed for `Reason` (such as `rebel` the build system powered by `Jenga`).
 - [`https://www.npmjs.com/~opam-alpha`](npmjs.com/~opam-alpha) - The `npm` `scope` (which is like an org) containing all the automatically created first indirection layers for mirrored OPAM packages.
 - [`github.com/npm-opam`](github.com/npm-opam) - Where the second layer of `package.json` indirection is automatically set up for mirrored OPAM packages.
+- [`npmjs.com/package/reason`](https://www.npmjs.com/package/reason) The (eventual) published `npm` package for `Reason`. It is not yet active. When we depend on `Reason` in our `package.json` files, we currently specify `git+ssh://git@github.com/facebook/reason.git` which always depends on the `master` branch, but very soon, we'll start depending on the `npm` `reason` at specific versions.
 
 ### Utilities:
 
