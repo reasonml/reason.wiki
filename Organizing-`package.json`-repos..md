@@ -31,4 +31,9 @@ There's a bunch of orgs set up to make this work. Here's a list of the `Reason` 
 - [`https://www.npmjs.com/~opam-alpha`](npmjs.com/~opam-alpha) - The `npm` `scope` (which is like an org) containing all the automatically created first indirection layers for mirrored OPAM packages.
 - [`github.com/npm-opam`](github.com/npm-opam) - Where the second layer of `package.json` indirection is automatically set up for mirrored OPAM packages.
 
+### Utilities:
+
+- [`github.com/reasonml/dependency-env`](https://github.com/reasonml/dependency-env) - Utility to use in `package.json` scripts so that your environment is initialized with all the important stuff from your dependencies. Almost always prefix every `"scripts"` command like `"eval $(dependencyEnv) && yourScript"`, regardless of if your package was mirrored/ported from OPAM.
+- [`github.com/yunxing/nopam`](https://github.com/yunxing/nopam) - Npm/Opam bridge. A utility script to invoke before *building* a package that was ported/mirrored from OPAM. Your `postinstall` script is the equivalent of the OPAM `build` config, so it might look like: `"postinstall": "eval $(dependencyEnv) && nopam && make"`.
+
 All of this is under development and you should use at your own risk.
