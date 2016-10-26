@@ -1,7 +1,9 @@
 _As this section grows bigger, we'll organize this into a dedicated docs page._
 
 # OCaml <-> Reason conversion tricks
-While learning the Reason syntax, it's handy to be able to write snippets of OCaml code and see the Reason equivalent. The snippet below does this:
+While learning the Reason syntax, it's handy to be able to write snippets of OCaml code and see the Reason equivalent. We have such browser extension: https://github.com/rickyvetter/reason-tools.
+
+If you prefer staying in the terminal, the snippet below does this:
 
 ```sh
 refmt -use-stdin true -parse ml -print re -is-interface-pp false
