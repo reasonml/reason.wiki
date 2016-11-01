@@ -2,7 +2,7 @@ This document describes how we use `package.json` spec to support `npm`, `opam`,
 
 ## *Using* `Reason` via `npm`.
 
-To get started quickly, just follow the `README` for the [https://github.com/reasonml/ExampleProject](ExampleProject). The rest of this document focuses on how to publish packages to `npm`, and dives deeper into some of the utilities used to do so, and are not specific to any particular example project/scaffolding.
+To get started quickly, just follow the `README` for the [ExampleProject](https://github.com/reasonml/ExampleProject). The rest of this document focuses on how to publish packages to `npm`, and dives deeper into some of the utilities used to do so, and are not specific to any particular example project/scaffolding.
 
 
 ## Publishing And Maintaining:
