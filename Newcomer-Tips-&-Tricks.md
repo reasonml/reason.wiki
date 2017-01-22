@@ -6,7 +6,7 @@ While learning the Reason syntax, it's handy to be able to write snippets of OCa
 If you prefer staying in the terminal, the snippet below does this:
 
 ```sh
-refmt -use-stdin true -parse ml -print re -is-interface-pp false
+refmt --parse ml --print re --interface false
 ```
 This translates to: "take from stdin the OCaml code and print as Reason; additionally, the code isn't an interface (`.mli`/`.rei`)".
 
@@ -14,9 +14,9 @@ If you're on OS X, here are two aliases you can put in your .bashrc or .zshrc or
 
 ```sh
 # converts ocaml code into reason
-`alias mlre="pbpaste | refmt -use-stdin true -parse ml -print re -is-interface-pp false | pbcopy"`
+`alias mlre="pbpaste | refmt --parse ml --print re --interface false | pbcopy"`
 # converts reason code into ocaml
-`alias reml="pbpaste | refmt -use-stdin true -parse re -print ml -is-interface-pp false | pbcopy"`
+`alias reml="pbpaste | refmt --parse re --print ml --interface false | pbcopy"`
 ```
 They'll take your code from the clipboard, convert it, and paste it back into your clipboard!
 
