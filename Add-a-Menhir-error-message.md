@@ -1,23 +1,28 @@
-[work in progress]
+Make sure you've followed all the steps to setup your dev environment before continuing: https://github.com/facebook/reason#contributing-to-development.
 
-Make sure you've followed all the steps to setup your dev environment before continuing.
-
-To add a Menhir error message to Reason you first need to know the error code. You can do this by running the following code: 
+To add a Menhir error message to Reason you first need to know the error code. To find the error code you can run the following commands from the Reason project root: 
 
 ```
-refmt --parse re --print ast --recoverable false foo.re
+make
+./refmt_impl.native --parse re foo.re
 ```
 
-replace `foo.re` with the actual file that generates the error. This will show the error code that you need.
-
-Next you need to search for this error within reason_parser.messages. Once you found it you need to create add a proper error message.
-
-Run make and 
+This will result in an error message like:
 
 ```
-./refmt --parse re --print ast --recoverable false foo.re
+File "test2.re", line 4, characters 2-6:
+Error: 2665: <UNKNOWN SYNTAX ERROR>
 ```
 
-to see if the change has the desired effect. 
+Here error code 2665 is the error code that we need to find.
 
-If so create a PR and help out everyone.
+Next we search for this error code within reason_parser.messages. Once you found it you can add a better error message instead of the not so descriptive `<UNKNOWN SYNTAX ERROR>`.
+
+To test the new error message you can run the following commands again:
+
+```
+make
+./refmt --parse re foo.re
+```
+
+Once you like the improved error message you can submit a PR.
