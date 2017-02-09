@@ -14,9 +14,8 @@ The error message will have a location that looks something like `([0,0+-1]..[0,
 
 To fix this we need to find the AST node within `src/reason_parser.mly`. Yes, this is a big file - but if you use the AST you should be able to find the location. If not, bug us on Discord. It will probably involve a `mkexp` or `mkpat` without a proper `~loc` attached to it.
 
-As you can see from other parts in the parser, many do have a `~loc` assigned to it. This also what you need to do for the node with the wrong error location.
+As you can see from other parts in the parser, many do have a `~loc` assigned to it. For example
 
-For example: 
 ```
 | LIDENT jsx_arguments
       {
@@ -25,6 +24,7 @@ For example:
         [($1, mkexp (Pexp_ident {txt = Lident $1; loc = loc_lident}) ~loc:loc_lident)] @ $2
       }
 ```
+This also what you need to do for the node with the wrong error location.
 
 Once you have changed the correct node to include a proper location: create a PR and give yourself a hug.
 
