@@ -28,3 +28,6 @@ This also what you need to do for the node with the wrong error location.
 
 Once you have changed the correct node to include a proper location: create a PR and give yourself a hug.
 
+A note about PPX
+---
+In some situations the wrong location might be caused by a PPX extension and you will need to improve that code.
