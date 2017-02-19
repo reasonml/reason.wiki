@@ -1,6 +1,6 @@
 Make sure you've followed all the steps to setup your dev environment before continuing: https://github.com/facebook/reason#contributing-to-development.
 
-To add a Menhir error message to Reason you first need to know the error code. To find the error code you can run the following commands from the Reason project root: 
+To add a Menhir error message to Reason you first need to know the error code. To find the error code you can run the following commands from the Reason project root:
 
 ```
 make
@@ -26,3 +26,5 @@ make
 ```
 
 Once you like the improved error message you can submit a PR.
+
+If you can't find the corresponding error, `make all_errors` generates all the possible error states, from which you can copy the relevant one over and modify it. More info [here](https://github.com/facebook/reason/pull/1033#issuecomment-276445792)
