@@ -16,7 +16,7 @@ Error: 2665: <UNKNOWN SYNTAX ERROR>
 
 Here error code 2665 is the error code that we need to find.
 
-Next we search for this error code within [reason_parser.messages](https://github.com/facebook/reason/blob/master/src/reason_parser.messages). Once you found it you can add a better error message instead of the not so descriptive `<UNKNOWN SYNTAX ERROR>`.
+Next we search for this error code within [reason_parser.messages](https://github.com/facebook/reason/blob/master/reason-parser/src/reason_parser.messages). Once you found it you can add a better error message instead of the not so descriptive `<UNKNOWN SYNTAX ERROR>`.
 
 To test the new error message you can run the following commands again:
 
