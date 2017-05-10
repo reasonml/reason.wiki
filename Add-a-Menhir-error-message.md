@@ -1,4 +1,4 @@
-Make sure you've followed all the steps to setup your dev environment before continuing: https://github.com/facebook/reason#contributing-to-development.
+Make sure you've followed all the steps to setup your dev environment before continuing: https://github.com/facebook/reason#contributing
 
 To add a Menhir error message to Reason you first need to know the error code. To find the error code you can run the following commands from the Reason project root:
 
