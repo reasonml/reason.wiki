@@ -41,7 +41,7 @@ _TODO: every item here needs a fuller explanation._
 | Ext | Description |
 | ------------- | ------------- |
 | atd | [Atgen](https://github.com/mjambon/atdgen) files, one of the libraries that helps generate [Yojson](http://mjambon.com/yojson.html) boilerplate code. [Here's](https://github.com/mjambon/atdgen/blob/22cbc176445bfe278727293d0ffb6822f7fef8a1/example/format_v1.atd) an example. |
-| cmj | [BuckleScript](http://bloomberg.github.io/bucklescript/How-to-adapt-your-build-system.html) intermediate files. |
+| cmj | [BuckleScript](http://bucklescript.github.io/bucklescript/How-to-adapt-your-build-system.html) intermediate files. |
 | mldylib | Ocaml plugin (cma and cmxs). |
 | mliv | Batteries-specific files for some [custom preprocessing](https://github.com/ocaml-batteries-team/batteries-included/blob/f019927b9503ec65ef816f02315de78d4bae3481/src/batArray.mliv). |
 | mllib | Ocaml library (`cma` and `cmxa`). |
