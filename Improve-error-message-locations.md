@@ -1,4 +1,4 @@
-Make sure you've followed all the steps to setup your dev environment before continuing: https://github.com/facebook/reason#contributing-to-development.
+Make sure you've followed all the steps to setup your dev environment before continuing: https://github.com/facebook/reason#contributing
 
 In some situations Reason might report errors at the top of a file, while the error is actually on a different line. This is caused by the AST not having a correct location for a node.
 
