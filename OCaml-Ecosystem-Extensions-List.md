@@ -23,7 +23,7 @@ _TODO: every item here needs a fuller explanation._
 | cma | "Library" file. It's an archive that contains the bytecode compilation result (`cmo`s). Handy for sharing. |
 | cmi | The result file compiled from the interface file (`mli`). |
 | cmo | bytecode object (compiled module object-code)|
-| cmt | Typed source file output (AST), generated from the compiler's `-bin-annot` (binary annotation) flag. Tools like [Merlin](https://github.com/the-lambda-church/merlin) and [ocp-index] (https://github.com/OCamlPro/ocp-index) use these files for code analysis. |
+| cmt | Typed source file output (AST), generated from the compiler's `-bin-annot` (binary annotation) flag. Tools like [Merlin](https://github.com/the-lambda-church/merlin) and [ocp-index](https://github.com/OCamlPro/ocp-index) use these files for code analysis. |
 | cmti | `cmt`, but for interface files. |
 | cmx | Contains extra info for linking and cross-modules optimizations. |
 | cmxa | like `cma`, but from native compilation. Always together with an `.a` file. Holds `cmx`/`o` files. |
