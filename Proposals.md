@@ -1,4 +1,4 @@
-| Proposal                      | Issue | PR |
+| Proposal                      | Issue | PR           |
 | ----------------------------- | ----- | ------------ |
 | Revisit Semicolons            | #191  |              |
 | Revisit Single Field Record   | #1034 |              |
