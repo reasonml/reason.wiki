@@ -15,4 +15,4 @@
 [80]: https://github.com/facebook/reason/issues/80
 [243]: https://github.com/facebook/reason/pull/243
 [401]: https://github.com/facebook/reason/issues/401
-[31]: https://github.com/facebook/reason/pull/31
+[31]: https://github.com/facebook/reason/issues/31
