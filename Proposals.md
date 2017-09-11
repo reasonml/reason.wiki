@@ -9,6 +9,10 @@
 | Hash Tags - a way to think about polymorphic variants.       | [#31][31] |   |              |     |     |
 | Haskell infix syntax                                         | [#401][401]   |              |     |     |
 
+| 💜 | merged  |
+| - | -------- |
+| 🚀 | shipped |
+
 [191]: https://github.com/facebook/reason/issues/191
 [1034]: https://github.com/facebook/reason/issues/1034
 [628]: https://github.com/facebook/reason/issues/628
