@@ -1,5 +1,6 @@
 | Proposal                      | Issue         | PR           |
 | ----------------------------- | ------------- | ------------ |
+| Uniform parenthesized syntax for abstraction and application |        | [#1299][1299]
 | Revisit Semicolons            | [#191][191]   |              |
 | Revisit Single Field Record   | [#1034][1034] |              |
 | Revisit loops' downto & upto  | [#628][628]   |              |
